@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1f1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="جفر جامع">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="جفر جامع – اوراکل بله/خیر بر اساس ابجد و چرخه ۲۸">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<title>جفر جامع</title>
+</head>
+<body>
+<header class="top">
+  <div class="mark">✧</div>
+  <div class="headcopy">
+    <h1>جفر جامع</h1>
+    <p>اوراکل بله / خیر · استخراج عددی</p>
+  </div>
+  <button id="installBtn" class="outline light" hidden>نصب اپ</button>
+</header>
+
+<main>
+  <nav class="tabs" aria-label="بخش‌ها">
+    <button class="tab active" data-tab="calc">پرسش جدید</button>
+    <button class="tab" data-tab="history">تاریخچه</button>
+    <button class="tab" data-tab="rules">قواعد</button>
+    <button class="tab" data-tab="about">راهنما</button>
+  </nav>
+
+  <section id="tab-calc" class="tabpage">
+    <div class="intro">
+      <span class="eyebrow">پرسش آزاد</span>
+      <h2>سؤال خود را بپرس</h2>
+      <p>هر پرسشی را وارد کن. سیستم با روش عددی جفر (ابجد + چرخه ۲۸ + ریشه) پاسخ بله یا خیر می‌دهد.</p>
+    </div>
+
+    <div class="card">
+      <label>متن پرسش
+        <textarea id="question" rows="3" placeholder="مثلاً: آیا حکیمه تمایل جسمی به طاها دارد؟"></textarea>
+      </label>
+
+      <div class="row between">
+        <h3>اشخاص و نام‌ها</h3>
+        <button id="addPerson" class="outline">＋ افزودن شخص</button>
+      </div>
+      <div id="people"></div>
+
+      <div class="options">
+        <label class="check">
+          <input type="checkbox" id="includeMothers" checked>
+          <span>نام مادرها در جمع محاسبه شود</span>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="useQuestion" checked>
+          <span>حروف متن پرسش هم در جمع لحاظ شود</span>
+        </label>
+        <label>قرارداد باقیمانده صفر
+          <select id="zeroRule">
+            <option value="28">باقیمانده صفر = خانه ۲۸</option>
+            <option value="0">باقیمانده صفر = خانه ۰</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="calculate" class="primary">استخراج پاسخ بله / خیر</button>
+      <p class="subtle">تمام اعداد میانی در گزارش نمایش داده می‌شود و قابل بازبینی است.</p>
+    </div>
+
+    <div id="result" class="card result" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="tab-history" class="tabpage" hidden>
+    <div class="row between">
+      <div>
+        <span class="eyebrow">سوابق محلی</span>
+        <h2>تاریخچه</h2>
+      </div>
+      <button id="clearHistory" class="danger-outline">پاکسازی کامل</button>
+    </div>
+    <div class="card">
+      <input id="historySearch" type="search" placeholder="جست‌وجو در پرسش‌ها و نام‌ها...">
+      <div id="historyList"><p class="muted">هنوز پرسشی ذخیره نشده.</p></div>
+    </div>
+  </section>
+
+  <section id="tab-rules" class="tabpage" hidden>
+    <span class="eyebrow">کتابخانه</span>
+    <h2>قواعد و منابع</h2>
+    <div class="card">
+      <p>می‌توانی قواعد یا یادداشت‌های شخصی خود را اینجا ثبت کنی.</p>
+      <label>عنوان<input id="ruleTitle" placeholder="نام قاعده یا نسخه"></label>
+      <label>منبع<input id="ruleSource" placeholder="کتاب، مؤلف یا توضیح"></label>
+      <label>متن<textarea id="ruleText" rows="4" placeholder="متن قاعده..."></textarea></label>
+      <button id="saveRule" class="primary">ذخیره</button>
+      <div id="rulesList"></div>
+    </div>
+  </section>
+
+  <section id="tab-about" class="tabpage" hidden>
+    <span class="eyebrow">راهنما</span>
+    <h2>درباره این نسخه</h2>
+    <div class="card">
+      <h3>روش تصمیم (oracle-v3)</h3>
+      <ol>
+        <li>محاسبه ابجد کبیر تمام نام‌ها (و مادرها در صورت انتخاب)</li>
+        <li>محاسبه ابجد حروف متن پرسش (اختیاری)</li>
+        <li>جمع کل + ریشه رقمی + جایگاه در چرخه ۲۸</li>
+        <li>امتیاز نهایی = (جمع + ریشه×۷ + جایگاه×۳) mod ۲۸</li>
+        <li>اگر امتیاز فرد باشد → <b>بله</b> | اگر زوج باشد → <b>خیر</b></li>
+      </ol>
+
+      <h3>ویژگی‌ها</h3>
+      <ul>
+        <li>کاملاً آفلاین پس از اولین بارگذاری</li>
+        <li>نصب به صورت PWA روی صفحه اصلی آیفون</li>
+        <li>بدون هیچ ارتباط شبکه‌ای برای داده‌های کاربر</li>
+        <li>تاریخچه محلی تا ۴۰۰ رکورد</li>
+        <li>نمایش کامل اعداد میانی برای بازبینی</li>
+      </ul>
+
+      <h3>جدول ابجد کبیر</h3>
+      <p class="subtle">ا=۱ ب=۲ ج=۳ د=۴ ه=۵ و=۶ ز=۷ ح=۸ ط=۹ ی=۱۰ ک=۲۰ ل=۳۰ م=۴۰ ن=۵۰ س=۶۰ ع=۷۰ ف=۸۰ ص=۹۰ ق=۱۰۰ ر=۲۰۰ ش=۳۰۰ ت=۴۰۰ ث=۵۰۰ خ=۶۰۰ ذ=۷۰۰ ض=۸۰۰ ظ=۹۰۰ غ=۱۰۰۰</p>
+
+      <h3>نکته مهم</h3>
+      <p>این ابزار یک اوراکل عددی بر اساس روش‌های سنتی حروفی است. نتیجه آن استخراج ریاضی از اعداد اسامی و پرسش است و نباید به‌عنوان واقعیت قطعی بیرونی تلقی شود.</p>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

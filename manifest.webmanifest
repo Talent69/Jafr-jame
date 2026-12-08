@@ -1,0 +1,26 @@
+{
+  "name": "جفر جامع – اوراکل بله/خیر",
+  "short_name": "جفر جامع",
+  "description": "اوراکل عددی بله/خیر بر اساس ابجد کبیر و چرخه ۲۸",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1612",
+  "theme_color": "#0f1f1a",
+  "orientation": "portrait",
+  "lang": "fa",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
